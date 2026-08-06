@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Você ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+
+    background:linear-gradient(180deg,#120014,#2d0018,#000);
+
+    color:white;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+.container{
+
+    width:90%;
+    max-width:500px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 0 20px rgba(255,0,120,.3);
+
+}
+
+h1{
+
+    color:#ff7ca8;
+
+    margin-bottom:20px;
+
+    font-size:2em;
+
+}
+
+p{
+
+    line-height:1.8;
+
+}
+
+button{
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    background:#ff4d88;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+    background:#ff2d70;
+
+}
+
+#poema{
+
+    margin-top:30px;
+
+    display:none;
+
+    animation:aparecer 1s ease;
+
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.coracao{
+
+    position:absolute;
+
+    color:#ff6b9a;
+
+    animation:subir linear infinite;
+
+    opacity:.5;
+
+}
+
+@keyframes subir{
+
+    from{
+
+        transform:translateY(100vh);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.8;
+
+    }
+
+    to{
+
+        transform:translateY(-120vh);
+
+        opacity:0;
+
+    }
+
+}
+
+audio{
+
+    display:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Para o Amor da Minha Vida ❤️</h1>
+
+<p>
+
+Hoje preparei uma pequena surpresa...
+
+Espero que ela toque seu coração.
+
+</p>
+
+<button onclick="mostrarPoema()">
+
+🎁 Surpresinha
+
+</button>
+
+<div id="poema">
+
+<h2 style="margin-bottom:20px;">Meu Poema</h2>
+
+<p>
+
+Escreva aqui o seu poema de amor...
+
+<br><br>
+
+Pode colocar quantos versos desejar.
+
+</p>
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+
+<source src="musica.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+const musica=document.getElementById("musica");
+
+function mostrarPoema(){
+
+    document.getElementById("poema").style.display="block";
+
+    musica.play();
+
+}
+
+function criarCoracao(){
+
+    const coracao=document.createElement("div");
+
+    coracao.classList.add("coracao");
+
+    coracao.innerHTML="❤";
+
+    coracao.style.left=Math.random()*100+"vw";
+
+    coracao.style.fontSize=(15+Math.random()*25)+"px";
+
+    coracao.style.animationDuration=(4+Math.random()*5)+"s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(()=>{
+
+        coracao.remove();
+
+    },9000);
+
+}
+
+setInterval(criarCoracao,400);
+
+</script>
+
+</body>
+
+  </html>
